@@ -6,7 +6,7 @@ A collection of reusable agent skills compatible with coding agents that support
 
 | Skill | Description | Docs |
 |---|---|---|
-| `proposal-visual-explainer` | Turn complex, math-heavy, stateful, or AI-authored technical proposals (PRs, RFCs, architecture plans) into faithful, self-contained interactive visual explainers with closed-loop simulation, policy experimentation, and automated verification. | [README](./proposal-visual-explainer/README.md) · [SKILL.md](./proposal-visual-explainer/SKILL.md) |
+| `visual-explainer` | Turn complex, math-heavy, stateful, or hard-to-follow technical subjects (PRs, RFCs, proposals, existing systems, algorithms, state machines, or policies) into faithful, self-contained interactive visual explainers with live simulation, parameter experimentation, and automated verification. | [README](./visual-explainer/README.md) · [SKILL.md](./visual-explainer/SKILL.md) |
 
 ## Installation
 
