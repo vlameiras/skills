@@ -26,11 +26,13 @@ Before writing any HTML or JS, read the **actual** source of truth:
 ### 2. Build a Single-File Interactive Explainer (`index.html`)
 Keep everything in one self-contained `index.html` (inline CSS, inline SVG, vanilla JS, zero external CDN dependencies) so it works offline via `open index.html`, diffs cleanly in Git, and deploys trivially anywhere.
 
-Follow the 6-section narrative arc (adapt section labels to fit the domain; see [references/architecture-and-ux.md](./references/architecture-and-ux.md) for layout, simulator UX, and accessibility rules):
+Follow the layered high-level-to-deep narrative arc (Section 0 + Sections 1–6; adapt labels to fit the domain, and see [references/architecture-and-ux.md](./references/architecture-and-ux.md) for layout, ADHD-friendly scannability, simulator UX, and accessibility rules):
 
-1. **The "Why" (Contrast Before Mechanism)** — Show the naive/status-quo approach side-by-side with the mechanism being explained using concrete numbers so the design has an obvious reason to exist.
-2. **Architecture, Boundaries & Safeguard Layers** — Diagram what is inside vs. outside scope, how safeguards or stages layer (e.g., soft control vs. hard circuit breakers), and explicit operational limits (ephemeral state, manual steps, drift).
+0. **The Big Picture in 30 Seconds (High-Level Overview)** — Always open with an action-first Hero (headline finding + clickable 3-step **"Start Here"** path with concrete time estimates) followed by a zero-jargon Section 0: a 1-sentence **Big Idea**, a 3-card plain-English flow explaining *how it works* before any math or code, and the headline takeaway/win.
+1. **The "Why" (Contrast Before Mechanism)** — Show the naive/status-quo approach side-by-side with the mechanism being explained using concrete numbers (≤ 5 bullets per card) so the design has an obvious reason to exist.
+2. **Architecture, Boundaries & Safeguard Layers** — Open with a 1-sentence left-to-right plain-English flow above the inline SVG; diagram what is inside vs. outside scope, how safeguards or stages layer (e.g., soft control vs. hard circuit breakers), and explicit operational limits (ephemeral state, manual steps, drift).
 3. **One Unified Closed-Loop Simulator** — Do **not** build two redundant simulators (e.g., a 1-step calculator plus a multi-step timeline). Build **one** multi-step timeline with:
+   - A compact **"Try this (2–3 steps, ~1 min)"** action cue right above the controls so readers know what to click first.
    - A per-step **Live Formula / State Inspector** showing the exact arithmetic or state transitions for the selected step.
    - **4–5 named stress scenarios** (a steady baseline plus realistic failure modes: surge, late crunch, drift, guard-trip/runaway).
    - **Start on Step 1** (never jump to the end state on load), with Play/Pause, Step, Scrubber, and Jump-to-End.
@@ -38,11 +40,14 @@ Follow the 6-section narrative arc (adapt section labels to fit the domain; see 
    - Scorecards showing metrics **through the selected step** (no premature end-of-run spoilers).
    - An explicit **"Illustrative scenario, not production data"** badge with model assumptions tucked into a collapsible `<details>` block.
 4. **Parameter Experimentation & Sensitivity Matrix** — Expose key constants or thresholds as live controls:
+   - Open with a 1-sentence plain-English trade-off summary and a 2-click experiment cue.
    - **Always load with the source's exact defaults**, with a visible `Default settings` / `Custom settings` badge and a one-click Reset button.
    - Ensure slider ranges cover the true bounds (including floors/ceilings).
    - When the user wants to compare settings, run a local headless sweep script (`sweep.mjs`) across all scenarios and embed a **clickable sensitivity matrix** (color-coded by failure outcome) that loads any cell's parameters directly into the simulator.
-5. **Rules, Guards & Operational Details** — Plain-English summary of invariants, safety stops, prerequisites, open decisions, and rollout or lifecycle notes.
-6. **Plain-English Glossary** — Define every symbol, variable, acronym, and domain term used anywhere on the page. Never leave jargon unexplained.
+5. **Rules, Guards & Operational Details** — Plain-English summary of invariants, safety stops, prerequisites, open decisions, and rollout or lifecycle notes (≤ 5 bullets per card).
+6. **Plain-English Glossary** — Define every symbol, variable, acronym, and domain term used anywhere on the page. Never leave jargon unexplained. When there are more than 5 terms, group them into labeled sets of **≤ 5 items per group** for fast lookup.
+
+> **Cognitive-load & ADHD-friendly defaults:** Every explainer should work for skimmers and ADHD readers out of the box (and strictly follow `i-have-adhd` principles when that skill is active): lead with the headline answer and next action, put a 1-sentence **High-Level TL;DR** and concrete **time badge** (`~30 sec`, `~1 min`) at the top of every section, cap visible lists/groups to **≤ 5 items**, and end each section with a compact progress strip (`Step X of 6 done`) plus **one concrete next action**.
 
 ### 3. Audit Fidelity & Add Automated Checks (`check.mjs`)
 Simulation explainers silently drift from specs or code unless audited. Follow [references/fidelity-and-verification.md](./references/fidelity-and-verification.md):

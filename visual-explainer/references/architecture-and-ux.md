@@ -2,18 +2,29 @@
 
 Concrete patterns distilled from iterating on real technical visual explainers.
 
-## 1. The 6-Section Narrative Arc
+## 1. The Layered Narrative Arc (Section 0 + Sections 1–6)
 
-Keep the page linear, scannable, and self-contained (skip or merge sections only when a subject genuinely has no stateful simulation or rollout):
+Keep the page linear, scannable, and self-contained (skip or merge sections only when a subject genuinely has no stateful simulation or rollout). Always pair **high-level plain-English orientation** with deep technical accuracy so executives, skimmers, and engineers can all use the same page:
 
 | # | Section | Goal | Pitfalls to Avoid |
 |---|---|---|---|
-| 1 | **The "Why"** | Side-by-side comparison of the naive/baseline approach vs. the mechanism being explained, with concrete numbers. | Using different example sizes than the simulator without stating it is a separate simplified example. |
-| 2 | **Architecture & Safeguards** | Inline SVG showing boundaries (inside vs. outside scope), data/control flows, and layered protections. | Drawing a subset (e.g., exception users) as a separate parallel box; omitting operational limits mentioned in comments or config (e.g., ephemeral state, manual steps, drift). |
-| 3 | **Unified Simulator + Step Inspector** | One closed-loop multi-step simulation with paired charts, step scrubber, event log, and live formula/state readout for the selected step. | Splitting into a redundant 1-step calculator AND a multi-step timeline (doubles maintenance and splits attention). |
-| 4 | **Parameter Experimentation** | Live knobs for key parameters, curated presets, and (when helpful) a clickable sensitivity matrix. | Loading with custom/tuned settings instead of exact source defaults; hiding the Reset button; letting sliders omit the real min/max bounds. |
-| 5 | **Rules, Guards & Operations** | Plain-English cards for decision rules, safety guards, prerequisites, open decisions, and rollout/lifecycle details. | Omitting minor threshold rules (e.g., `< 2%` hysteresis/skip) in card prose while implementing them in JS. |
-| 6 | **Glossary** | Plain-English definitions of every variable, formula symbol, and domain term used on the page. | Assuming the reader remembers symbols introduced three sections earlier. |
+| 0 | **The Big Picture (30 sec)** | Zero-jargon high-level overview: 1-sentence Big Idea, 3-step plain-English mental model, headline win/takeaway, plus an action-first Hero with a 3-step **"Start Here"** path. | Diving straight into formulas, jargon, or dense tables before the reader knows *what* is being solved and *why* it matters. |
+| 1 | **The "Why"** | Side-by-side comparison of the naive/baseline approach vs. the mechanism being explained, with concrete numbers (≤ 5 bullets per card). | Using different example sizes than the simulator without stating it is a separate simplified example. |
+| 2 | **Architecture & Safeguards** | 1-sentence left-to-right plain-English flow above an inline SVG showing boundaries (inside vs. outside scope), data/control flows, and layered protections. | Drawing a subset (e.g., exception users) as a separate parallel box; omitting operational limits mentioned in comments or config (e.g., ephemeral state, manual steps, drift). |
+| 3 | **Unified Simulator + Step Inspector** | One closed-loop multi-step simulation with a 2–3 step **"Try this"** cue, paired charts, step scrubber, event log, and live formula/state readout for the selected step. | Splitting into a redundant 1-step calculator AND a multi-step timeline (doubles maintenance and splits attention). |
+| 4 | **Parameter Experimentation** | 1-sentence trade-off TL;DR + 2-click experiment cue, live knobs for key parameters, curated presets, and (when helpful) a clickable sensitivity matrix. | Loading with custom/tuned settings instead of exact source defaults; hiding the Reset button; letting sliders omit the real min/max bounds. |
+| 5 | **Rules, Guards & Operations** | Plain-English cards for decision rules, safety guards, prerequisites, open decisions, and rollout/lifecycle details (≤ 5 bullets per card). | Omitting minor threshold rules (e.g., `< 2%` hysteresis/skip) in card prose while implementing them in JS. |
+| 6 | **Glossary** | Plain-English definitions of every variable, formula symbol, and domain term used on the page, grouped into labeled sets of **≤ 5 terms** when there are more than 5 terms. | Dumping 12–20 definitions into one undifferentiated wall, or assuming the reader remembers symbols introduced three sections earlier. |
+
+## 1b. High-Level Framing & ADHD-Friendly Scannability (`i-have-adhd`)
+
+Design the HTML page itself so a reader with small working memory or limited time can start immediately and never lose track of state:
+
+1. **Action-First Hero:** Lead with the concrete headline answer/win (not preamble) and a clickable 3-step **"Start Here (~3 min total)"** strip with exact time estimates (`~30 sec`, `~1 min`).
+2. **Section TL;DR + Time Badge:** Place a concrete time badge (`~30 sec read`, `~1 min interactive`) in every section header and a 1-sentence high-level **TL;DR** callout directly below the heading before any diagram, table, or math.
+3. **Guided Micro-Experiments:** Put a short numbered **"Try this (~1 min)"** cue above the Simulator and a 2-click cue above the Parameter Matrix so starting takes zero guesswork.
+4. **Restated Progress & One Next Action:** End every section with a compact progress strip (`Step X of 6 done: <1-line takeaway>`) and **one concrete next action** (anchor link to the next section, or at the bottom of the page, the exact command/step to run next).
+5. **Cap Visible Lists to ≤ 5 Items:** Keep contrast cards, rules cards, and glossary groups at ≤ 5 items per group; use labeled groups or `<details>` progressive disclosure for larger reference sets without dropping completeness.
 
 ## 2. Simulator UX Rules
 
